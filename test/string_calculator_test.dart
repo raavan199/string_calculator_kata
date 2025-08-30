@@ -11,15 +11,17 @@ void main() {
     expect(StringCalculator().add("5"), 5);
   });
 
-  test('returns sum for two numbers', () {
+  test('returns sum of two comma-separated numbers', () {
     expect(StringCalculator().add("1,2"), 3);
   });
 
-  test('returns sum for multiple numbers', () {
-    expect(StringCalculator().add("1,2,3,4,5"), 15);
+  test('returns sum with newlines as delimiter', () {
+    expect(StringCalculator().add("1\n2,3"), 6);
   });
 
-  test('handles newlines as delimiters', () {
-    expect(StringCalculator().add("1\n2,3"), 6);
+  test('supports custom delimiter', () {
+    expect(StringCalculator().add("//;\n1;2"), 3);
+    expect(StringCalculator().add("//|\n2|3|4"), 9);
+    expect(StringCalculator().add("//***\n1***2***3"), 6);
   });
 }

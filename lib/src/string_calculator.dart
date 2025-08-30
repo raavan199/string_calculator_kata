@@ -4,10 +4,17 @@ class StringCalculator {
       return 0;
     }
 
-    // Split on both commas and newlines
-    final parts = numbers.split(RegExp(r'[,\n]'));
+    String delimiter = ',|\n'; // default delimiters: comma or newline
+    String input = numbers;
 
-    final sum = parts.map(int.parse).reduce((a, b) => a + b);
-    return sum;
+    // check if custom delimiter is defined
+    if (numbers.startsWith('//')) {
+      final delimiterEndIndex = numbers.indexOf('\n');
+      delimiter = RegExp.escape(numbers.substring(2, delimiterEndIndex));
+      input = numbers.substring(delimiterEndIndex + 1);
+    }
+
+    final parts = input.split(RegExp(delimiter));
+    return parts.map((e) => int.parse(e)).reduce((a, b) => a + b);
   }
 }
