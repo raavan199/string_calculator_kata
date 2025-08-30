@@ -1,33 +1,46 @@
 class StringCalculator {
   int add(String numbers) {
-    if (numbers.isEmpty) {
-      return 0;
+    if (numbers.isEmpty) return 0;
+
+    // Default delimiter is comma or newline
+    List<String> delimiters = [',', '\n'];
+
+    // Check for custom delimiter
+    if (numbers.startsWith('//')) {
+      final parts = numbers.split('\n');
+      String delimiterPart = parts.first.substring(2);
+      numbers = parts.sublist(1).join('\n');
+
+      // Multiple delimiters in format //[delim1][delim2]
+      final regex = RegExp(r'\[(.*?)\]');
+      final matches = regex.allMatches(delimiterPart);
+
+      if (matches.isNotEmpty) {
+        delimiters = matches.map((m) => RegExp.escape(m.group(1)!)).toList();
+      } else {
+        // Single char delimiter
+        delimiters = [RegExp.escape(delimiterPart)];
+      }
     }
 
-    // Default delimiters
-    final delimiters = [',', '\n'];
-    String input = numbers;
+    // Build regex for all delimiters
+    final splitRegex = RegExp(delimiters.join('|'));
 
-    // Check for custom delimiter in format //[***]\n
-    final customDelimiterPattern = RegExp(r'^//\[(.+)\]\n');
-    final match = customDelimiterPattern.firstMatch(numbers);
+    // Split and parse numbers
+    final nums = numbers
+        .split(splitRegex)
+        .where((s) => s.isNotEmpty)
+        .map(int.parse)
+        .toList();
 
-    if (match != null) {
-      final customDelimiter = match.group(1)!;
-      delimiters.add(customDelimiter);
-      input = numbers.substring(match.end); // Remove the custom delimiter declaration
-    }
-
-    // Build regex dynamically for multiple delimiters
-    final regex = RegExp(delimiters.map(RegExp.escape).join('|'));
-
-    final nums = input.split(regex).map((n) => n.isEmpty ? 0 : int.parse(n));
-
+    // Check for negatives
     final negatives = nums.where((n) => n < 0).toList();
     if (negatives.isNotEmpty) {
-      throw Exception("Negatives not allowed: $negatives");
+      throw Exception(
+          'negative numbers not allowed ${negatives.join(",")}');
     }
 
-    return nums.where((n) => n <= 1000).reduce((a, b) => a + b);
+    // Ignore numbers greater than 1000 and sum
+    return nums.where((n) => n <= 1000).fold(0, (sum, n) => sum + n);
   }
 }
