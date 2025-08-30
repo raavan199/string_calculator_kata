@@ -4,10 +4,10 @@ class StringCalculator {
       return 0;
     }
 
-    // Split by comma and convert all to integers
-    final numList = numbers.split(',').map(int.parse).toList();
+    // Split on both commas and newlines
+    final parts = numbers.split(RegExp(r'[,\n]'));
 
-    // Sum all numbers
-    return numList.fold(0, (sum, n) => sum + n);
+    final sum = parts.map(int.parse).reduce((a, b) => a + b);
+    return sum;
   }
 }
