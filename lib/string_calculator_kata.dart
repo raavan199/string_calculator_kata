@@ -1,8 +1,3 @@
-class StringCalculator {
-  int add(String numbers) {
-    if (numbers.isEmpty) {
-      return 0;
-    }
-    return -1; // temporary placeholder
-  }
-}
+library string_calculator_kata;
+
+export 'src/string_calculator.dart';
