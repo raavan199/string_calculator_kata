@@ -6,40 +6,28 @@ class StringCalculator {
 
     // Default delimiters
     final delimiters = [',', '\n'];
-    String numString = numbers;
+    String input = numbers;
 
-    // Check for custom delimiter
-    if (numbers.startsWith('//')) {
-      final delimiterEndIndex = numbers.indexOf('\n');
-      final delimiterPart = numbers.substring(2, delimiterEndIndex);
+    // Check for custom delimiter in format //[***]\n
+    final customDelimiterPattern = RegExp(r'^//\[(.+)\]\n');
+    final match = customDelimiterPattern.firstMatch(numbers);
 
-      final customDelimiters = RegExp(r'\[(.*?)\]')
-          .allMatches(delimiterPart)
-          .map((m) => m.group(1)!)
-          .toList();
-
-      if (customDelimiters.isNotEmpty) {
-        delimiters.addAll(customDelimiters);
-      } else {
-        delimiters.add(delimiterPart);
-      }
-
-      numString = numbers.substring(delimiterEndIndex + 1);
+    if (match != null) {
+      final customDelimiter = match.group(1)!;
+      delimiters.add(customDelimiter);
+      input = numbers.substring(match.end); // Remove the custom delimiter declaration
     }
 
-    // Create regex pattern for all delimiters
-    final pattern = RegExp(delimiters.map(RegExp.escape).join('|'));
-    final parts = numString.split(pattern);
+    // Build regex dynamically for multiple delimiters
+    final regex = RegExp(delimiters.map(RegExp.escape).join('|'));
 
-    final nums = parts.where((p) => p.isNotEmpty).map(int.parse).toList();
+    final nums = input.split(regex).map((n) => n.isEmpty ? 0 : int.parse(n));
 
-    // Handle negatives
     final negatives = nums.where((n) => n < 0).toList();
     if (negatives.isNotEmpty) {
-      throw Exception("Negatives not allowed: ${negatives.join(', ')}");
+      throw Exception("Negatives not allowed: $negatives");
     }
 
-    // ✅ Ignore numbers > 1000
-    return nums.where((n) => n <= 1000).fold(0, (a, b) => a + b);
+    return nums.where((n) => n <= 1000).reduce((a, b) => a + b);
   }
 }

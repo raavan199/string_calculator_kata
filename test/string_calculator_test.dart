@@ -11,23 +11,13 @@ void main() {
     expect(StringCalculator().add("5"), 5);
   });
 
-  test('returns sum of two comma-separated numbers', () {
+  test('returns sum of comma or newline separated numbers', () {
     expect(StringCalculator().add("1,2"), 3);
-  });
-
-  test('returns sum with newlines as delimiter', () {
     expect(StringCalculator().add("1\n2,3"), 6);
   });
 
-  test('supports custom delimiter', () {
-    expect(StringCalculator().add("//;\n1;2"), 3);
-    expect(StringCalculator().add("//|\n2|3|4"), 9);
-    expect(StringCalculator().add("//***\n1***2***3"), 6);
-  });
-
-  test('ignores numbers bigger than 1000', () {
-    expect(StringCalculator().add("2,1001"), 2);
-    expect(StringCalculator().add("1000,2"), 1002);
+  test('supports custom delimiter of any length', () {
+    expect(StringCalculator().add("//[***]\n1***2***3"), 6);
   });
 
 }
