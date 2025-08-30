@@ -1,17 +1,13 @@
 class StringCalculator {
   int add(String numbers) {
-    if (numbers.isEmpty) return 0;
-
-    final parts = numbers.split(',');
-    if (parts.length == 1) {
-      return int.parse(parts[0]);
+    if (numbers.isEmpty) {
+      return 0;
     }
 
-    // Step 3: handle two numbers
-    if (parts.length == 2) {
-      return int.parse(parts[0]) + int.parse(parts[1]);
-    }
+    // Split by comma and convert all to integers
+    final numList = numbers.split(',').map(int.parse).toList();
 
-    throw UnsupportedError('More than 2 numbers are not supported yet.');
+    // Sum all numbers
+    return numList.fold(0, (sum, n) => sum + n);
   }
 }
