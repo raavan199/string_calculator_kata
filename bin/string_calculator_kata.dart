@@ -1,5 +1,6 @@
-import 'package:string_calculator_kata/string_calculator_kata.dart' as string_calculator_kata;
+import 'package:string_calculator_kata/string_calculator_kata.dart';
 
 void main(List<String> arguments) {
-  print('Hello world: ${string_calculator_kata.calculate()}!');
+  final calculator = StringCalculator();
+  print(calculator.add("")); // just to test
 }
