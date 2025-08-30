@@ -24,4 +24,10 @@ void main() {
     expect(StringCalculator().add("//|\n2|3|4"), 9);
     expect(StringCalculator().add("//***\n1***2***3"), 6);
   });
+
+  test('ignores numbers bigger than 1000', () {
+    expect(StringCalculator().add("2,1001"), 2);
+    expect(StringCalculator().add("1000,2"), 1002);
+  });
+
 }
